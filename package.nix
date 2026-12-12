@@ -16,6 +16,8 @@
   python3,
   nodejs,
   xz,
+  openssl,
+  tpm2-tss,
   # Chromium only dlopen()s the bundled libqt{5,6}_shim.so when it is asked to
   # use the Qt platform backend, so pulling in a full Qt is opt-in.
   withQtShims ? false,
@@ -137,7 +139,11 @@ stdenv.mkDerivation {
     xz
   ];
 
-  buildInputs = runtimeLibs;
+  # remote-control-device-key.node links directly to libcrypto and libtss2.
+  buildInputs = runtimeLibs ++ [
+    openssl
+    tpm2-tss
+  ];
 
   dontConfigure = true;
   dontBuild = true;

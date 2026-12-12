@@ -33,6 +33,7 @@ nix run /home/x12w/projects/nix/codex
 ```nix
 {
   inputs.codex.url = "path:/home/x12w/projects/nix/codex";
+  inputs.codex.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs = { self, nixpkgs, codex, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
