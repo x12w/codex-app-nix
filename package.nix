@@ -63,10 +63,10 @@
 
 let
   # Both of these are refreshed from the signed repository index by update.sh.
-  version = "26.1209.22210";
+  version = "26.1218.51550";
   src = fetchurl {
     url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_${version}_amd64.deb";
-    hash = "sha256-gO0/HKTMTz58x9jEe8Ps+DS84uZqfa4VZxAVNjHCh7o=";
+    hash = "sha256-yyNjmfhOfHH1UHvzxfG+vtXh0j5pyUH/0zaJmgBEQgE=";
   };
 
   runtimeLibs = [
